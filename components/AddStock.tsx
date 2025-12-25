@@ -47,13 +47,13 @@ export default function AddStock({ open, onClose, onAddStock, loading }: Props) 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
       <div className="bg-white rounded-lg max-w-md shadow-lg border">
-        {/* Header */}
+       
         <div className="flex justify-between items-center p-4 border-b border-blue-300 bg-blue-100">
           <h2 className="font-bold text-lg text-black">Add New Stock</h2>
           <button onClick={onClose} className="text-xl text-black">✕</button>
         </div>
 
-        {/* Form */}
+      
         <form onSubmit={submit} className="p-4 space-y-4">
           <Input
             placeholder="Stock Symbol ( RELIANCE)"

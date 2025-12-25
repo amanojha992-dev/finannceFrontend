@@ -33,7 +33,7 @@ export default function DeleteConfirmModal({
         </p>
 
         <div className="flex justify-end gap-3">
-          {/* Cancel */}
+          
           <Button
             onClick={onCancel}
             disabled={loading}
@@ -41,7 +41,7 @@ export default function DeleteConfirmModal({
             Cancel
           </Button>
 
-          {/* Delete */}
+          
           <Button
             variant="primary"
             loading={loading}

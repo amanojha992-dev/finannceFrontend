@@ -8,6 +8,7 @@ import Spinner from "@/components/Spinner";
 import AddStock from "@/components/AddStock";
 import toast from "react-hot-toast";
 import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
+import { useRef } from "react";
 
 export default function Page() {
   const [portfolio, setPortfolio] = useState<PortfolioStock[]>([]);
@@ -16,18 +17,28 @@ export default function Page() {
   const [adding, setAdding] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+ 
+   const isFirstLoad = useRef(true);
 
-  /* ---------- GET PORTFOLIO ---------- */
-  const fetchPortfolio = async () => {
-    try {
-      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/portfolio`);
-      setPortfolio(res.data);
-    } finally {
-      setLoading(false);
+  
+ const fetchPortfolio = async () => {
+  try {
+    const res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/portfolio`);
+    setPortfolio(res.data);
+  } catch (err: any) {
+    if (isFirstLoad.current) {
+      toast.error(
+        err?.response?.data?.message || "Failed to load portfolio"
+      );
     }
-  };
+  } finally {
+    setLoading(false);
+    isFirstLoad.current = false;
+  }
+};
 
-  /* ---------- ADD STOCK ---------- */
+
+  
   const addStock = async (payload: AddStockPayload) => {
     try {
       setAdding(true);
@@ -59,7 +70,6 @@ export default function Page() {
   };
 
 
-  // initial fetch + auto refresh
   useEffect(() => {
 
     fetchPortfolio();
@@ -69,7 +79,7 @@ export default function Page() {
 
   return (
     <main className="p-6 max-w-7xl mx-auto">
-      {/* Header */}
+     
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">
           Portfolio Manager
@@ -93,7 +103,7 @@ export default function Page() {
       )}
 
 
-      {/* Modal */}
+      
       <AddStock
         open={openAdd}
         onClose={() => setOpenAdd(false)}

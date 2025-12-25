@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { PortfolioStock } from "@/lib/types";
 
-/* ---------- Props ---------- */
+
 type Props = {
   portfolio: PortfolioStock[];
   onDelete: (id: string) => void;
 };
 
-/* ---------- Columns that can be sorted ---------- */
 type SortKey =
   | "purchasePrice"
   | "qty"
@@ -23,24 +22,20 @@ type SortKey =
 
 export default function PortfolioTable({ portfolio, onDelete }: Props) {
 
-  /* ---------- Sorting State ---------- */
   const [sortKey, setSortKey] = useState<SortKey | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
-
-  /* ---------- Handle Header Click ---------- */
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
-      // same column → reverse order
+     
       setSortOrder(sortOrder === "asc" ? "desc" : "asc");
     } else {
-      // new column → start ascending
+      
       setSortKey(key);
       setSortOrder("asc");
     }
   };
 
-  /* ---------- Group Stocks by Sector ---------- */
   const sectors: Record<string, PortfolioStock[]> = {};
 
   portfolio.forEach((stock) => {
